@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benny Web Design | Websites for Johannesburg Small Businesses</title>
+<meta name="description" content="Affordable, fast-loading websites for small businesses in Johannesburg. Direct WhatsApp quotes, Google Maps setup, and mobile-first design.">
+
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================
+   0. RESET & CUSTOM PROPERTIES
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root{
+  /* Colors */
+  --navy: #0A192F;
+  --navy-light: #0F2544;
+  --white: #FFFFFF;
+  --slate-bg: #F4F7FB;
+  --royal-blue: #1D63DC;
+  --royal-blue-dark: #164FB3;
+  --whatsapp: #25D366;
+  --whatsapp-dark: #1EBE59;
+  --text-muted: #5B6B82;
+  --border-soft: #E3E9F2;
+
+  /* Type */
+  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Layout */
+  --container: 1180px;
+  --radius: 12px;
+  --radius-sm: 8px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 10px rgba(10, 25, 47, 0.07);
+  --shadow-md: 0 10px 30px rgba(10, 25, 47, 0.10);
+  --shadow-lg: 0 20px 50px rgba(10, 25, 47, 0.16);
+
+  /* Motion */
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+
+html{ scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *, *::before, *::after{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+body{
+  font-family: var(--font-main);
+  color: var(--navy);
+  background: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img{ max-width: 100%; display: block; }
+a{ text-decoration: none; color: inherit; }
+ul{ list-style: none; }
+button{ font-family: inherit; cursor: pointer; border: none; background: none; }
+
+.container{
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section{ padding: 96px 0; }
+@media (max-width: 768px){ section{ padding: 64px 0; } }
+
+h1, h2, h3, h4{ font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+
+.eyebrow{
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--royal-blue);
+  margin-bottom: 12px;
+}
+
+.section-head{ max-width: 640px; margin-bottom: 48px; }
+.section-head h2{ font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 14px; }
+.section-head p{ color: var(--text-muted); font-size: 1.05rem; }
+.section-head.center{ margin-left: auto; margin-right: auto; text-align: center; }
+
+:focus-visible{ outline: 3px solid var(--royal-blue); outline-offset: 2px; border-radius: 4px; }
+
+/* ============================================
+   1. BUTTONS
+   ============================================ */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 28px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.98rem;
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease), background-color .18s var(--ease);
+  white-space: nowrap;
+}
+.btn:hover{ transform: translateY(-2px); }
+.btn:active{ transform: translateY(0); }
+
+.btn-whatsapp{
+  background: var(--whatsapp);
+  color: var(--white);
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.32);
+}
+.btn-whatsapp:hover{ background: var(--whatsapp-dark); }
+
+.btn-outline{
+  background: transparent;
+  color: var(--navy);
+  border: 1.5px solid var(--border-soft);
+}
+.btn-outline:hover{ border-color: var(--royal-blue); color: var(--royal-blue); }
+
+.btn-outline.on-dark{ color: var(--white); border-color: rgba(255,255,255,0.3); }
+.btn-outline.on-dark:hover{ border-color: var(--white); }
+
+.btn-block{ width: 100%; }
+.btn-sm{ padding: 10px 18px; font-size: 0.875rem; }
+
+.icon{ width: 20px; height: 20px; flex-shrink: 0; }
+
+/* ============================================
+   2. HEADER & NAV
+   ============================================ */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.nav-wrap{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.logo{
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+.logo .icon{ color: var(--royal-blue); width: 24px; height: 24px; }
+
+.nav-links{
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+.nav-links a{
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--navy);
+  position: relative;
+  padding: 6px 2px;
+  transition: color .15s var(--ease);
+}
+.nav-links a::after{
+  content: '';
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: -2px;
+  height: 2px;
+  background: var(--royal-blue);
+  transition: right .22s var(--ease);
+  border-radius: 2px;
+}
+.nav-links a:hover{ color: var(--royal-blue); }
+.nav-links a.active{ color: var(--royal-blue); }
+.nav-links a.active::after{ right: 0; }
+
+.nav-right{ display: flex; align-items: center; gap: 14px; }
+
+.hamburger{
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 26px;
+  padding: 4px;
+}
+.hamburger span{
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--navy);
+  border-radius: 2px;
+  transition: transform .25s var(--ease), opacity .2s var(--ease);
+}
+.hamburger[aria-expanded="true"] span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+.hamburger[aria-expanded="true"] span:nth-child(2){ opacity: 0; }
+.hamburger[aria-expanded="true"] span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 880px){
+  .nav-links{
+    position: fixed;
+    top: 66px; left: 0; right: 0;
+    background: var(--white);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 8px 24px 20px;
+    border-bottom: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-12px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform .22s var(--ease), opacity .2s var(--ease);
+  }
+  .nav-links.open{
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .nav-links a{ width: 100%; padding: 12px 0; border-bottom: 1px solid var(--border-soft); }
+  .nav-links a:last-child{ border-bottom: none; }
+  .hamburger{ display: flex; }
+  .nav-right .btn-sm.header-cta{ display: none; }
+}
+
+/* ============================================
+   3. HERO
+   ============================================ */
+.hero{
+  padding: 72px 0 96px;
+  background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(29,99,220,0.08), transparent 60%),
+    var(--white);
+}
+.hero .container{
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 64px;
+  align-items: center;
+}
+@media (max-width: 900px){
+  .hero .container{ grid-template-columns: 1fr; gap: 44px; }
+  .hero{ padding: 44px 0 64px; }
+}
+
+.trust-badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--slate-bg);
+  border: 1px solid var(--border-soft);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy-light);
+  margin-bottom: 24px;
+}
+.trust-badge .stars{ color: #F5A623; }
+
+.hero h1{
+  font-size: clamp(2.1rem, 4.6vw, 3.2rem);
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+
+.hero .subtitle{
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 540px;
+  margin-bottom: 32px;
+}
+
+.hero-ctas{ display: flex; gap: 16px; flex-wrap: wrap; }
+
+.hero-visual{ position: relative; max-width: 420px; margin: 0 auto; }
+.hero-visual .frame{
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  aspect-ratio: 4 / 5;
+  background: var(--navy-light);
+}
+.hero-visual .frame img{ width: 100%; height: 100%; object-fit: cover; }
+
+.floating-card{
+  position: absolute;
+  bottom: -22px;
+  left: -22px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 250px;
+  border: 1px solid var(--border-soft);
+}
+.floating-card .dot{
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: rgba(29,99,220,0.1);
+  color: var(--royal-blue);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.floating-card strong{ display: block; font-size: 0.85rem; }
+.floating-card span{ font-size: 0.78rem; color: var(--text-muted); }
+
+@media (max-width: 500px){
+  .floating-card{ left: 10px; bottom: -18px; padding: 12px 14px; }
+}
+
+/* ============================================
+   4. SERVICES
+   ============================================ */
+.services{ background: var(--slate-bg); }
+
+.services-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+@media (max-width: 860px){ .services-grid{ grid-template-columns: 1fr; } }
+
+.service-card{
+  background: var(--white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .2s var(--ease), transform .2s var(--ease);
+}
+.service-card:hover{ box-shadow: var(--shadow-md); transform: translateY(-4px); }
+
+.service-card .icon-wrap{
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  background: var(--navy);
+  color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+}
+.service-card .icon-wrap .icon{ width: 26px; height: 26px; }
+.service-card h3{ font-size: 1.15rem; margin-bottom: 10px; }
+.service-card p{ color: var(--text-muted); font-size: 0.96rem; }
+
+/* ============================================
+   5. WORK GALLERY
+   ============================================ */
+.work-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+@media (max-width: 700px){ .work-grid{ grid-template-columns: 1fr; } }
+
+.work-item{
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  border: 1px solid var(--border-soft);
+  background: var(--navy);
+}
+.work-item .img-wrap{ aspect-ratio: 4 / 3; overflow: hidden; }
+.work-item img{ width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease); }
+.work-item:hover img{ transform: scale(1.06); }
+
+.work-item .caption{
+  padding: 18px 20px;
+  background: var(--white);
+}
+.work-item .caption strong{ display: block; font-size: 0.98rem; margin-bottom: 4px; }
+.work-item .caption span{ font-size: 0.87rem; color: var(--text-muted); }
+
+.work-item .zoom-hint{
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(10,25,47,0.55);
+  color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.work-item .zoom-hint .icon{ width: 18px; height: 18px; }
+
+/* ============================================
+   6. WHY ME
+   ============================================ */
+.why-me{ background: var(--slate-bg); }
+.why-grid{
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 56px;
+  align-items: center;
+}
+@media (max-width: 860px){ .why-grid{ grid-template-columns: 1fr; gap: 36px; } }
+
+.why-photo{
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 4 / 5;
+}
+.why-photo img{ width: 100%; height: 100%; object-fit: cover; }
+
+.pillars{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+@media (max-width: 560px){ .pillars{ grid-template-columns: 1fr; } }
+
+.pillar .icon-wrap{
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: rgba(29,99,220,0.1);
+  color: var(--royal-blue);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+}
+.pillar h3{ font-size: 1.05rem; margin-bottom: 8px; }
+.pillar p{ font-size: 0.92rem; color: var(--text-muted); }
+
+/* ============================================
+   7. PACKAGES
+   ============================================ */
+.packages-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+@media (max-width: 900px){ .packages-grid{ grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; } }
+
+.price-card{
+  background: var(--white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 36px 30px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.price-card:hover{ transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+.price-card.featured{
+  border: 2px solid var(--royal-blue);
+  box-shadow: var(--shadow-lg);
+}
+.price-card.featured::before{
+  content: 'Most Popular';
+  position: absolute;
+  top: -14px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--royal-blue);
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 999px;
+}
+
+.price-card h3{ font-size: 1.2rem; margin-bottom: 6px; }
+.price-card .price{ font-size: 2.1rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+.price-card .price span{ font-size: 0.95rem; font-weight: 500; color: var(--text-muted); }
+.price-card .tagline{ color: var(--text-muted); font-size: 0.92rem; margin-bottom: 22px; }
+
+.price-card .features{ margin-bottom: 28px; flex-grow: 1; }
+.price-card .features li{
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+  padding: 7px 0;
+  color: var(--navy-light);
+}
+.price-card .features .icon{ width: 18px; height: 18px; color: var(--royal-blue); flex-shrink: 0; margin-top: 1px; }
+
+/* ============================================
+   8. REVIEWS
+   ============================================ */
+.reviews{ background: var(--slate-bg); }
+.review-wrap{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+.rating-line{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 28px;
+}
+.rating-line .stars{ color: #F5A623; letter-spacing: 2px; }
+
+.review-card{
+  background: var(--white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 36px;
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+}
+.review-card .stars{ color: #F5A623; margin-bottom: 14px; letter-spacing: 2px; }
+.review-card p.quote{ font-size: 1.05rem; color: var(--navy-light); margin-bottom: 20px; }
+.review-card .reviewer{ display: flex; align-items: center; gap: 12px; }
+.review-card .avatar{
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.review-card .reviewer strong{ display: block; font-size: 0.92rem; }
+.review-card .reviewer span{ font-size: 0.82rem; color: var(--text-muted); }
+
+.reviews-cta{ display: flex; justify-content: center; margin-top: 8px; }
+
+/* ============================================
+   9. CONTACT
+   ============================================ */
+.contact-banner{
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  color: var(--white);
+  border-radius: 20px;
+  padding: 64px 48px;
+  text-align: center;
+}
+@media (max-width: 600px){ .contact-banner{ padding: 44px 24px; } }
+
+.contact-banner h2{ font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin-bottom: 14px; }
+.contact-banner p{ color: rgba(255,255,255,0.75); max-width: 520px; margin: 0 auto 32px; }
+
+.contact-details{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 36px;
+  margin-top: 44px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(255,255,255,0.14);
+}
+.contact-detail{ text-align: left; min-width: 200px; }
+.contact-detail .label{ font-size: 0.78rem; text-transform: none; color: rgba(255,255,255,0.55); margin-bottom: 6px; }
+.contact-detail .value{ font-weight: 600; font-size: 1rem; }
+.contact-detail a.value:hover{ color: var(--whatsapp); }
+
+.social-row{ display: flex; gap: 14px; }
+.social-row a{
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s var(--ease);
+}
+.social-row a:hover{ background: rgba(255,255,255,0.18); }
+.social-row .icon{ width: 18px; height: 18px; color: var(--white); }
+
+/* ============================================
+   10. FOOTER
+   ============================================ */
+.site-footer{
+  padding: 36px 0;
+  background: var(--navy);
+  color: rgba(255,255,255,0.6);
+}
+.footer-row{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.86rem;
+}
+.footer-links{ display: flex; gap: 22px; }
+.footer-links a:hover{ color: var(--white); }
+
+/* ============================================
+   11. FLOATING WHATSAPP BUTTON
+   ============================================ */
+.floating-whatsapp{
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 600;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(37,211,102,0.45);
+  transition: transform .2s var(--ease);
+}
+.floating-whatsapp:hover{ transform: scale(1.08); }
+.floating-whatsapp .icon{ width: 30px; height: 30px; }
+.floating-whatsapp::before{
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--whatsapp);
+  animation: pulse-ring 2.4s var(--ease) infinite;
+}
+@keyframes pulse-ring{
+  0%{ transform: scale(1); opacity: .6; }
+  100%{ transform: scale(1.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce){ .floating-whatsapp::before{ animation: none; } }
+
+/* ============================================
+   12. LIGHTBOX
+   ============================================ */
+.lightbox{
+  position: fixed;
+  inset: 0;
+  background: rgba(10,25,47,0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s var(--ease);
+}
+.lightbox.open{ opacity: 1; visibility: visible; }
+.lightbox-inner{ max-width: 760px; width: 100%; }
+.lightbox img{ width: 100%; border-radius: var(--radius); max-height: 70vh; object-fit: contain; background: var(--navy); }
+.lightbox figcaption{ color: var(--white); text-align: center; margin-top: 18px; font-size: 0.95rem; }
+.lightbox-close{
+  position: absolute;
+  top: 22px; right: 26px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+}
+.lightbox-close:hover{ background: rgba(255,255,255,0.22); }
+
+/* ============================================
+   13. SCROLL-REVEAL
+   ============================================ */
+.reveal{ opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.reveal.visible{ opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body id="top">
+
+<!-- ============================================
+     HEADER
+     ============================================ -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="#top" class="logo" aria-label="Benny Web Design home">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+      Benny Web Design
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#work" class="nav-link">My Work</a>
+      <a href="#why-me" class="nav-link">Why Me</a>
+      <a href="#packages" class="nav-link">Packages</a>
+      <a href="#reviews" class="nav-link">Reviews</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="nav-right">
+      <a class="btn btn-whatsapp btn-sm header-cta" href="https://wa.me/27638994376?text=Hi%20Benny%2C%20I%20would%20like%20a%20quote%20for%20a%20website." target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.74-.86-2-.95-.27-.1-.47-.15-.67.15s-.77.95-.94 1.15-.35.22-.65.07a8.1 8.1 0 0 1-2.38-1.47 8.9 8.9 0 0 1-1.65-2.05c-.17-.3 0-.46.13-.6.13-.14.3-.35.44-.52a2 2 0 0 0 .3-.5.55.55 0 0 0 0-.52c-.08-.15-.68-1.63-.93-2.23-.24-.58-.5-.5-.68-.5l-.58-.01a1.1 1.1 0 0 0-.8.38 3.4 3.4 0 0 0-1.05 2.5c0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63a4.1 4.1 0 0 0 1.87.12c.57-.09 1.74-.71 1.98-1.4s.25-1.28.17-1.4-.26-.2-.56-.33Z"/><path d="M12 2a10 10 0 0 0-8.6 15.08L2 22l5.07-1.33A10 10 0 1 0 12 2Zm0 18.1a8.08 8.08 0 0 1-4.12-1.13l-.3-.18-3.07.8.82-3-.19-.3A8.1 8.1 0 1 1 12 20.1Z"/></svg>
+        Chat on WhatsApp
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================================
+       HERO
+       ============================================ -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <span class="trust-badge"><span class="stars">★★★★★</span> Johannesburg Web Designer • 5.0 Rated on Google</span>
+        <h1>I Build Websites for Small Businesses in Johannesburg</h1>
+        <p class="subtitle">Affordable, fast-loading websites that help local customers find you on Google and message you directly on WhatsApp.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-whatsapp" href="https://wa.me/27638994376?text=Hi%20Benny%2C%20I%20want%20to%20build%20a%20website%20for%20my%20business." target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.74-.86-2-.95-.27-.1-.47-.15-.67.15s-.77.95-.94 1.15-.35.22-.65.07a8.1 8.1 0 0 1-2.38-1.47 8.9 8.9 0 0 1-1.65-2.05c-.17-.3 0-.46.13-.6.13-.14.3-.35.44-.52a2 2 0 0 0 .3-.5.55.55 0 0 0 0-.52c-.08-.15-.68-1.63-.93-2.23-.24-.58-.5-.5-.68-.5l-.58-.01a1.1 1.1 0 0 0-.8.38 3.4 3.4 0 0 0-1.05 2.5c0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63a4.1 4.1 0 0 0 1.87.12c.57-.09 1.74-.71 1.98-1.4s.25-1.28.17-1.4-.26-.2-.56-.33Z"/><path d="M12 2a10 10 0 0 0-8.6 15.08L2 22l5.07-1.33A10 10 0 1 0 12 2Zm0 18.1a8.08 8.08 0 0 1-4.12-1.13l-.3-.18-3.07.8.82-3-.19-.3A8.1 8.1 0 1 1 12 20.1Z"/></svg>
+            Chat on WhatsApp
+          </a>
+          <a class="btn btn-outline" href="#work">See My Work</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="frame">
+          <img src="assets/hero-benny.jpg" alt="Benny, Johannesburg web designer, working at his desk on a laptop with his phone beside him">
+        </div>
+        <div class="floating-card">
+          <span class="dot">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"></path></svg>
+          </span>
+          <span><strong>Fast Turnaround</strong><span>Mobile-First Design</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SERVICES
+       ============================================ -->
+  <section id="services" class="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Services</span>
+        <h2>Everything your business needs to be found online</h2>
+        <p>Clean, fast websites built around one goal: turning visitors into WhatsApp conversations and paying clients.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <span class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          </span>
+          <h3>Business &amp; Company Websites</h3>
+          <p>Custom, mobile-responsive websites built with clean HTML, CSS, and JavaScript to showcase your services and convert visitors into paying clients.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <span class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </span>
+          <h3>Google Maps &amp; Local SEO Setup</h3>
+          <p>Full Google Business Profile setup and optimization so local customers searching in Johannesburg find your business on Google Search and Maps.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <span class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg>
+          </span>
+          <h3>Website Redesign &amp; Maintenance</h3>
+          <p>Modernizing outdated, slow websites into fast, mobile-friendly platforms, plus ongoing updates and reliable hosting setup.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       WORK & PROCESS GALLERY
+       ============================================ -->
+  <section id="work">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">My Work &amp; Process</span>
+        <h2>How a Benny Web Design site gets built</h2>
+        <p>A look inside the real process — from first sketch to a site that's tested and working on every screen.</p>
+      </div>
+
+      <div class="work-grid">
+        <figure class="work-item reveal" data-caption="Custom Frontend Coding — Clean HTML, CSS & JavaScript built for speed and reliability.">
+          <div class="img-wrap"><img src="assets/work-1.jpg" alt="Benny coding a client website in a code editor on a large monitor"></div>
+          <span class="zoom-hint"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
+          <figcaption class="caption"><strong>Custom Frontend Coding</strong><span>Clean HTML, CSS &amp; JavaScript built for speed and reliability.</span></figcaption>
+        </figure>
+
+        <figure class="work-item reveal" data-caption="Wireframing & UI Planning — Structuring business pages around customer inquiries.">
+          <div class="img-wrap"><img src="assets/work-2.jpg" alt="Benny sketching a website wireframe in a notebook next to his laptop"></div>
+          <span class="zoom-hint"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
+          <figcaption class="caption"><strong>Wireframing &amp; UI Planning</strong><span>Structuring business pages around customer inquiries.</span></figcaption>
+        </figure>
+
+        <figure class="work-item reveal" data-caption="E-Commerce & Service Layouts — Modern storefronts designed to showcase your products.">
+          <div class="img-wrap"><img src="assets/work-3.jpg" alt="An online store layout displayed on Benny's monitor"></div>
+          <span class="zoom-hint"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
+          <figcaption class="caption"><strong>E-Commerce &amp; Service Layouts</strong><span>Modern storefronts designed to showcase your products.</span></figcaption>
+        </figure>
+
+        <figure class="work-item reveal" data-caption="Client Walkthroughs & Mobile Testing — Ensuring every site looks sharp on phones and laptops.">
+          <div class="img-wrap"><img src="assets/work-4.jpg" alt="Benny testing a client website on a laptop and a phone showing WhatsApp"></div>
+          <span class="zoom-hint"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
+          <figcaption class="caption"><strong>Client Walkthroughs &amp; Mobile Testing</strong><span>Ensuring every site looks sharp on phones and laptops.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       WHY CHOOSE BENNY WEB DESIGN
+       ============================================ -->
+  <section id="why-me" class="why-me">
+    <div class="container why-grid">
+      <div class="why-photo reveal">
+        <img src="assets/about-benny.jpg" alt="Benny, founder of Benny Web Design, in his Johannesburg office">
+      </div>
+
+      <div class="why-content">
+        <div class="section-head reveal" style="margin-bottom: 36px;">
+          <span class="eyebrow">Why Choose Benny Web Design</span>
+          <h2>A local designer who answers on WhatsApp, not a call centre</h2>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar reveal">
+            <span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
+            <h3>Affordable Small-Business Pricing</h3>
+            <p>Transparent once-off packages tailored for South African entrepreneurs — no bloated agency retainers.</p>
+          </div>
+
+          <div class="pillar reveal">
+            <span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+            <h3>Fast Delivery</h3>
+            <p>Get your business online in days, not months, with direct WhatsApp communication throughout the build.</p>
+          </div>
+
+          <div class="pillar reveal">
+            <span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></span>
+            <h3>100% Mobile-Friendly</h3>
+            <p>Designed mobile-first so clients browsing on their phones can tap to call or WhatsApp you in one click.</p>
+          </div>
+
+          <div class="pillar reveal">
+            <span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
+            <h3>Google Maps Included</h3>
+            <p>Every business site is built to connect seamlessly with your Google Business Profile for local visibility.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PACKAGES & PRICING
+       ============================================ -->
+  <section id="packages">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Packages</span>
+        <h2>Simple, once-off pricing in South African Rand</h2>
+        <p>No subscriptions, no surprise invoices. Pick a package and get a fixed quote on WhatsApp in minutes.</p>
+      </div>
+
+      <div class="packages-grid">
+        <div class="price-card reveal">
+          <h3>Starter Package</h3>
+          <div class="price">R1,500 <span>once-off</span></div>
+          <p class="tagline">Ideal for startups &amp; solo service providers.</p>
+          <ul class="features">
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>1–3 sections, mobile-responsive design</li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Direct WhatsApp button</li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Basic SEO</li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Free hosting setup</li>
+          </ul>
+          <button class="btn btn-whatsapp btn-block package-btn" data-package="Starter Package" data-price="R1,500 once-off">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.74-.86-2-.95-.27-.1-.47-.15-.67.15s-.77.95-.94 1.15-.35.22-.65.07a8.1 8.1 0 0 1-2.38-1.47 8.9 8.9 0 0 1-1.65-2.05c-.17-.3 0-.46.13-.6.13-.14.3-.35.44-.52a2 2 0 0 0 .3-.5.55.55 0 0 0 0-.52c-.08-.15-.68-1.63-.93-2.23-.24-.58-.5-.5-.68-.5l-.58-.01a1.1 1.1 0 0 0-.8.38 3.4 3.4 0 0 0-1.05 2.5c0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63a4.1 4.1 0 0 0 1.87.12c.57-.09 1.74-.71 1.98-1.4s.25-1.28.17-1.4-.26-.2-.56-.33Z"/><path d="M12 2a10 10 0 0 0-8.6 15.08L2 22l5.07-1.33A10 10 0 1 0 12 2Zm0 18.1a8.08 8.08 0 0 1-4.12-1.13l-.3-.18-3.07.8.82-3-.19-.3A8.1 8.1 0 1 1 12 20.1Z"/></svg>
+            Choose Starter
+          </button>
+        </div>
+
+        <div class="price-card featured reveal">
+          <h3>Business Package</h3>
+          <div class="price">R2,800 <span>once-off</span></div>
+          <p class="tagline">Complete multi-section company website.</p>
+          <ul class="features">
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Services showcase &amp; photo gallery</li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Google Maps &amp; Business Profile integration</li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Contact/WhatsApp lead links</li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Speed optimization</li>
+          </ul>
+          <button class="btn btn-whatsapp btn-block package-btn" data-package="Business Package" data-price="R2,800 once-off">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.74-.86-2-.95-.27-.1-.47-.15-.67.15s-.77.95-.94 1.15-.35.22-.65.07a8.1 8.1 0 0 1-2.38-1.47 8.9 8.9 0 0 1-1.65-2.05c-.17-.3 0-.46.13-.6.13-.14.3-.35.44-.52a2 2 0 0 0 .3-.5.55.55 0 0 0 0-.52c-.08-.15-.68-1.63-.93-2.23-.24-.58-.5-.5-.68-.5l-.58-.01a1.1 1.1 0 0 0-.8.38 3.4 3.4 0 0 0-1.05 2.5c0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63a4.1 4.1 0 0 0 1.87.12c.57-.09 1.74-.71 1.98-1.4s.25-1.28.17-1.4-.26-.2-.56-.33Z"/><path d="M12 2a10 10 0 0 0-8.6 15.08L2 22l5.07-1.33A10 10 0 1 0 12 2Zm0 18.1a8.08 8.08 0 0 1-4.12-1.13l-.3-.18-3.07.8.82-3-.19-.3A8.1 8.1 0 1 1 12 20.1Z"/></svg>
+            Choose Business
+          </button>
+        </div>
+
+        <div class="price-card reveal">
+          <h3>Premium / E-Commerce</h3>
+          <div class="price">R4,500+ <span>once-off</span></div>
+          <p class="tagline">Custom multi-page or online store layout.</p>
+          <ul class="features">
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Product/service catalog</li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Advanced local SEO</li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Custom domain (.co.za or .com)</li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>30 days of priority support</li>
+          </ul>
+          <button class="btn btn-whatsapp btn-block package-btn" data-package="Premium / E-Commerce Package" data-price="R4,500+ once-off">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.74-.86-2-.95-.27-.1-.47-.15-.67.15s-.77.95-.94 1.15-.35.22-.65.07a8.1 8.1 0 0 1-2.38-1.47 8.9 8.9 0 0 1-1.65-2.05c-.17-.3 0-.46.13-.6.13-.14.3-.35.44-.52a2 2 0 0 0 .3-.5.55.55 0 0 0 0-.52c-.08-.15-.68-1.63-.93-2.23-.24-.58-.5-.5-.68-.5l-.58-.01a1.1 1.1 0 0 0-.8.38 3.4 3.4 0 0 0-1.05 2.5c0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63a4.1 4.1 0 0 0 1.87.12c.57-.09 1.74-.71 1.98-1.4s.25-1.28.17-1.4-.26-.2-.56-.33Z"/><path d="M12 2a10 10 0 0 0-8.6 15.08L2 22l5.07-1.33A10 10 0 1 0 12 2Zm0 18.1a8.08 8.08 0 0 1-4.12-1.13l-.3-.18-3.07.8.82-3-.19-.3A8.1 8.1 0 1 1 12 20.1Z"/></svg>
+            Choose Premium
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       REVIEWS
+       ============================================ -->
+  <section id="reviews" class="reviews">
+    <div class="container review-wrap">
+      <div class="reveal">
+        <div class="section-head center" style="margin-bottom: 0;">
+          <span class="eyebrow">Reviews</span>
+          <h2>Trusted by Johannesburg business owners</h2>
+        </div>
+        <p class="rating-line"><span class="stars">★★★★★</span> 5.0 on Google</p>
+      </div>
+
+      <!-- Replace with a real client review once you have one -->
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Benny replied on WhatsApp within minutes and had our site live in under a week. It looks clean on desktop and even better on a phone — exactly what we needed for customers finding us on Google."</p>
+        <div class="reviewer">
+          <span class="avatar">T</span>
+          <span><strong>Thabo M.</strong><span>Owner, local service business</span></span>
+        </div>
+      </div>
+
+      <div class="reviews-cta reveal">
+        <a class="btn btn-outline" href="https://g.page/r/CTrQpHZkBFG0EBM" target="_blank" rel="noopener">Read Reviews &amp; View on Google Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CONTACT
+       ============================================ -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-banner reveal">
+        <h2>Ready to get your business online?</h2>
+        <p>Message me directly on WhatsApp for a free, no-obligation quote. I reply fast and explain everything in plain language.</p>
+        <a class="btn btn-whatsapp" href="https://wa.me/27638994376?text=Hi%20Benny%2C%20I%27d%20like%20a%20free%20quote%20for%20my%20business%20website." target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.74-.86-2-.95-.27-.1-.47-.15-.67.15s-.77.95-.94 1.15-.35.22-.65.07a8.1 8.1 0 0 1-2.38-1.47 8.9 8.9 0 0 1-1.65-2.05c-.17-.3 0-.46.13-.6.13-.14.3-.35.44-.52a2 2 0 0 0 .3-.5.55.55 0 0 0 0-.52c-.08-.15-.68-1.63-.93-2.23-.24-.58-.5-.5-.68-.5l-.58-.01a1.1 1.1 0 0 0-.8.38 3.4 3.4 0 0 0-1.05 2.5c0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63a4.1 4.1 0 0 0 1.87.12c.57-.09 1.74-.71 1.98-1.4s.25-1.28.17-1.4-.26-.2-.56-.33Z"/><path d="M12 2a10 10 0 0 0-8.6 15.08L2 22l5.07-1.33A10 10 0 1 0 12 2Zm0 18.1a8.08 8.08 0 0 1-4.12-1.13l-.3-.18-3.07.8.82-3-.19-.3A8.1 8.1 0 1 1 12 20.1Z"/></svg>
+          Chat on WhatsApp
+        </a>
+
+        <div class="contact-details">
+          <div class="contact-detail">
+            <div class="label">WhatsApp / Call</div>
+            <a class="value" href="https://wa.me/27638994376" target="_blank" rel="noopener">+27 63 899 4376</a>
+          </div>
+          <div class="contact-detail">
+            <div class="label">Service Area</div>
+            <div class="value">Johannesburg, Gauteng, South Africa</div>
+          </div>
+          <div class="contact-detail">
+            <div class="label">Follow</div>
+            <div class="social-row">
+              <a href="#" aria-label="LinkedIn" title="Add your LinkedIn URL">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.82-2 3.75-2 4 0 4.75 2.6 4.75 6V21h-4v-5.8c0-1.4-.03-3.2-2-3.2-2 0-2.3 1.5-2.3 3.1V21h-4V9Z"/></svg>
+              </a>
+              <a href="#" aria-label="TikTok" title="Add your TikTok URL">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2h3a5 5 0 0 0 5 5v3a8 8 0 0 1-5-1.7v6.2a6.5 6.5 0 1 1-6.5-6.5c.3 0 .6 0 .9.07v3.1a3.5 3.5 0 1 0 2.6 3.38V2Z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span>© 2026 Benny Web Design • Johannesburg, South Africa. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="#top">Back to top</a>
+      <a href="https://g.page/r/CTrQpHZkBFG0EBM" target="_blank" rel="noopener">Google Maps</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================
+     FLOATING WHATSAPP BUTTON
+     ============================================ -->
+<a class="floating-whatsapp" href="https://wa.me/27638994376?text=Hi%20Benny%2C%20I%20found%20your%20website%20and%20I%27d%20like%20to%20chat%20about%20a%20new%20website." target="_blank" rel="noopener" aria-label="Chat with Benny on WhatsApp">
+  <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.74-.86-2-.95-.27-.1-.47-.15-.67.15s-.77.95-.94 1.15-.35.22-.65.07a8.1 8.1 0 0 1-2.38-1.47 8.9 8.9 0 0 1-1.65-2.05c-.17-.3 0-.46.13-.6.13-.14.3-.35.44-.52a2 2 0 0 0 .3-.5.55.55 0 0 0 0-.52c-.08-.15-.68-1.63-.93-2.23-.24-.58-.5-.5-.68-.5l-.58-.01a1.1 1.1 0 0 0-.8.38 3.4 3.4 0 0 0-1.05 2.5c0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63a4.1 4.1 0 0 0 1.87.12c.57-.09 1.74-.71 1.98-1.4s.25-1.28.17-1.4-.26-.2-.56-.33Z"/><path d="M12 2a10 10 0 0 0-8.6 15.08L2 22l5.07-1.33A10 10 0 1 0 12 2Zm0 18.1a8.08 8.08 0 0 1-4.12-1.13l-.3-.18-3.07.8.82-3-.19-.3A8.1 8.1 0 1 1 12 20.1Z"/></svg>
+</a>
+
+<!-- ============================================
+     LIGHTBOX MODAL
+     ============================================ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close image preview">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+  </button>
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="">
+    <figcaption id="lightboxCaption"></figcaption>
+  </div>
+</div>
+
+<script>
+/* ============================================
+   1. MOBILE HAMBURGER MENU
+   ============================================ */
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+
+hamburger.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', isOpen);
+});
+
+// Close menu after tapping a link (mobile)
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  });
+});
+
+/* ============================================
+   2. ACTIVE NAV LINK ON SCROLL
+   ============================================ */
+const sections = document.querySelectorAll('main section[id]');
+const navAnchors = document.querySelectorAll('.nav-link');
+
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const id = entry.target.getAttribute('id');
+    const link = document.querySelector(`.nav-link[href="#${id}"]`);
+    if (!link) return;
+    if (entry.isIntersecting) {
+      navAnchors.forEach(a => a.classList.remove('active'));
+      link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+sections.forEach(section => navObserver.observe(section));
+
+/* ============================================
+   3. SCROLL-REVEAL ANIMATIONS
+   ============================================ */
+const revealEls = document.querySelectorAll('.reveal');
+
+const revealObserver = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ============================================
+   4. PACKAGE PRE-SELECTION -> WHATSAPP
+   ============================================ */
+const WHATSAPP_NUMBER = '27638994376';
+
+document.querySelectorAll('.package-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const pkg = btn.getAttribute('data-package');
+    const price = btn.getAttribute('data-price');
+    const message = `Hi Benny, I'd like to go ahead with the ${pkg} (${price}). Please let me know the next steps.`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank', 'noopener');
+  });
+});
+
+/* ============================================
+   5. LIGHTBOX / IMAGE PREVIEW
+   ============================================ */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+const lightboxClose = document.getElementById('lightboxClose');
+
+function openLightbox(src, alt, caption) {
+  lightboxImg.src = src;
+  lightboxImg.alt = alt;
+  lightboxCaption.textContent = caption;
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.work-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const img = item.querySelector('img');
+    const caption = item.getAttribute('data-caption');
+    openLightbox(img.src, img.alt, caption);
+  });
+});
+
+lightboxClose.addEventListener('click', closeLightbox);
+
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+});
+</script>
+
+</body>
+</html>
